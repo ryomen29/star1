@@ -1735,7 +1735,7 @@ footer a { color: var(--silver); }
   letter-spacing: -.04em;
   cursor: pointer;
 }
-.trillion-wordmark span { color: var(--trillion-red); font-size: 9px; vertical-align: top; }
+.trillion-wordmark span { color: var(--trillion-blue); font-size: 9px; vertical-align: top; }
 .trillion-header nav { display: flex; align-items: center; gap: 22px; }
 .trillion-header nav button,
 .trillion-header nav a {
@@ -1749,10 +1749,13 @@ footer a { color: var(--silver); }
 }
 .trillion-header nav a { color: var(--white); }
 .trillion-header nav button:hover,
-.trillion-header nav a:hover { color: var(--trillion-red); }
+.trillion-header nav a:hover,
+.trillion-header nav button:focus-visible,
+.trillion-header nav a:focus-visible { color: var(--trillion-blue); }
 
 .trillion-hero {
-  min-height: 620px;
+  height: 416px;
+  min-height: 416px;
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-items: stretch;
@@ -1765,7 +1768,7 @@ footer a { color: var(--silver); }
   flex-direction: column;
   justify-content: center;
   align-items: flex-start;
-  padding: 70px 56px;
+  padding: 48px 56px;
   background: var(--charcoal);
 }
 .trillion-kicker,
@@ -1782,7 +1785,7 @@ footer a { color: var(--silver); }
   font: 800 clamp(64px,7vw,108px)/.82 'Space Grotesk', sans-serif;
   letter-spacing: -.08em;
 }
-.trillion-hero h1 em { color: var(--trillion-red); font-style: normal; }
+.trillion-hero h1 em { color: var(--trillion-blue); font-style: normal; }
 .trillion-hero-copy p { max-width: 430px; color: var(--silver); font-size: 18px; line-height: 1.6; }
 .trillion-cta,
 .trillion-inquiry a,
@@ -1793,7 +1796,7 @@ footer a { color: var(--silver); }
   gap: 32px;
   margin-top: 24px;
   padding: 16px 18px;
-  background: var(--trillion-red);
+  background: var(--trillion-blue);
   color: var(--white);
   text-decoration: none;
   font: 700 11px 'DM Mono', monospace;
@@ -1801,38 +1804,49 @@ footer a { color: var(--silver); }
 }
 .trillion-cta:hover,
 .trillion-inquiry a:hover,
-.trillion-detail-copy a:hover { background: var(--trillion-blue); transform: translateY(-3px); }
+.trillion-detail-copy a:hover,
+.trillion-cta:focus-visible,
+.trillion-inquiry a:focus-visible,
+.trillion-detail-copy a:focus-visible { background: #244A88; transform: translateY(-3px); }
 .trillion-hero-art {
   position: relative;
-  min-height: 620px;
+  height: 416px;
+  min-height: 416px;
+  aspect-ratio: 742 / 522;
+  display: grid;
+  place-items: center;
+  padding: 12px 18px 34px;
   overflow: hidden;
-  background: linear-gradient(145deg, #315dab 0%, #191b20 60%, #101114 100%);
+  background: linear-gradient(135deg, #315dab 0%, #244A88 48%, #191B20 48%, #101114 100%);
 }
 .trillion-hero-art img {
-  position: absolute;
+  position: relative;
   z-index: 2;
-  inset: auto 0 0 50%;
-  width: 76%;
-  height: 94%;
-  transform: translateX(-50%);
+  inset: auto;
+  width: 100%;
+  height: auto;
+  max-width: 554px;
+  max-height: 370px;
+  aspect-ratio: 742 / 522;
+  transform: none;
   object-fit: contain;
-  object-position: center bottom;
-  filter: grayscale(1) contrast(1.08);
-  mix-blend-mode: multiply;
+  object-position: center center;
+  filter: none;
+  mix-blend-mode: normal;
 }
 .trillion-signal {
   position: absolute;
-  left: 50%;
-  top: 44%;
+  left: 48%;
+  top: 42%;
   transform: translate(-50%, -50%);
-  color: rgba(255,255,255,.08);
+  color: rgba(49,93,171,.18);
   font: 800 420px/.8 'Space Grotesk', sans-serif;
 }
 .trillion-hero-label {
   position: absolute;
   z-index: 4;
-  right: 18px;
-  bottom: 18px;
+  right: 24px;
+  bottom: 10px;
   writing-mode: vertical-rl;
   color: var(--white);
   font: 700 9px 'DM Mono', monospace;
@@ -1927,7 +1941,7 @@ footer a { color: var(--silver); }
 }
 .trillion-product-meta h3 { margin: 0 0 5px; color: var(--white); font-size: 16px; }
 .trillion-product-meta span { color: var(--silver); font-size: 12px; }
-.trillion-product-meta b { color: var(--trillion-red); white-space: nowrap; font-size: 11px; }
+.trillion-product-meta b { color: var(--trillion-blue); white-space: nowrap; font-size: 11px; }
 
 .trillion-inquiry {
   max-width: 1180px;
@@ -1941,7 +1955,7 @@ footer a { color: var(--silver); }
   font: 800 clamp(48px,7vw,86px)/.86 'Space Grotesk', sans-serif;
   letter-spacing: -.08em;
 }
-.trillion-inquiry h2 em { color: var(--white); font-style: normal; text-decoration: underline; text-decoration-color: var(--trillion-red); text-underline-offset: 8px; }
+.trillion-inquiry h2 em { color: var(--white); font-style: normal; text-decoration: underline; text-decoration-color: var(--trillion-blue); text-underline-offset: 8px; }
 .trillion-inquiry a { background: var(--black); }
 .trillion-inquiry > span { color: var(--platinum); }
 
@@ -2023,7 +2037,7 @@ footer a { color: var(--silver); }
   letter-spacing: -.07em;
 }
 .trillion-detail-copy p { color: var(--silver); line-height: 1.65; }
-.trillion-detail-copy strong { margin-top: 10px; color: var(--trillion-red); }
+.trillion-detail-copy strong { margin-top: 10px; color: var(--trillion-blue); }
 .trillion-detail-enter-active,
 .trillion-detail-leave-active { transition: opacity .28s ease; }
 .trillion-detail-enter-active .trillion-detail-panel,
@@ -2033,18 +2047,59 @@ footer a { color: var(--silver); }
 .trillion-detail-enter-from .trillion-detail-panel,
 .trillion-detail-leave-to .trillion-detail-panel { opacity: 0; transform: scale(.96) translateY(18px); }
 
+@media(max-width:1100px) and (min-width:901px) {
+  .trillion-hero {
+    grid-template-columns: .95fr 1.05fr;
+  }
+  .trillion-hero-art {
+    width: 100%;
+    aspect-ratio: auto;
+  }
+  .trillion-hero-copy {
+    padding-inline: 40px;
+  }
+}
+
+@media(max-width:900px) and (min-width:761px) {
+  .trillion-hero {
+    grid-template-columns: 1fr;
+    height: auto;
+    min-height: 0;
+  }
+  .trillion-hero-copy {
+    min-height: 330px;
+  }
+  .trillion-hero-art {
+    width: min(100%, 742px);
+    height: auto;
+    min-height: 0;
+    margin: 0 auto;
+    padding: 14px 18px 38px;
+  }
+}
+
 @media(max-width:760px) {
   .site-header { height: 68px; }
   .shop-nav-button { min-height: 44px; }
   .trillion-header { height: 68px; padding-inline: 16px; }
   .trillion-header nav { gap: 12px; }
   .trillion-header nav a { display: none; }
-  .trillion-hero { grid-template-columns: 1fr; border: 0; }
+  .trillion-hero { grid-template-columns: 1fr; height: auto; min-height: 0; border: 0; }
   .trillion-hero-copy { padding: 48px 20px; }
   .trillion-hero h1 { font-size: clamp(56px,17vw,82px); }
-  .trillion-hero-art { min-height: 440px; }
+  .trillion-hero-art {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 742 / 522;
+    padding: 10px 12px 34px;
+  }
+  .trillion-hero-art img {
+    width: 100%;
+    height: auto;
+    max-height: none;
+  }
   .trillion-signal { font-size: 280px; }
-  .trillion-hero-art img { height: 92%; }
   .trillion-collection { padding: 58px 16px; }
   .trillion-section-heading { display: block; }
   .trillion-section-heading p { margin-top: 14px; }
@@ -2068,11 +2123,20 @@ footer a { color: var(--silver); }
   .trillion-garment { width: 46%; height: 68%; }
   .trillion-header nav button { max-width: 120px; text-align: right; }
   .trillion-footer { font-size: 8px; }
+  .trillion-hero-label {
+    right: 12px;
+    bottom: 8px;
+    writing-mode: horizontal-tb;
+    font-size: 8px;
+  }
+  .trillion-signal {
+    font-size: 180px;
+  }
 }
 
 .trillion-hero-art img {
   object-fit: contain;
-  object-position: center bottom;
+  object-position: center center;
   filter: none;
   mix-blend-mode: normal;
 }

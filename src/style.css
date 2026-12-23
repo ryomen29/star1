@@ -298,6 +298,21 @@ footer[data-reveal].is-visible { transition: opacity 1s ease, transform 1s cubic
   width: 62px; height: 62px; border-radius: 50%; display: grid; place-items: center;
   background: white; color: var(--ink); box-shadow: 0 10px 30px rgba(0,0,0,.32);
 }
+.about-media-close {
+  position: absolute;
+  z-index: 8;
+  right: 10px;
+  top: 10px;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(255,255,255,.5);
+  border-radius: 50%;
+  background: rgba(16,17,20,.94);
+  color: #FFFFFF;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+}
 .tiktok-invitation {
   position: absolute; z-index: 5; inset: 12px;
   display: flex; flex-direction: column; justify-content: center; align-items: center;
@@ -350,7 +365,7 @@ footer[data-reveal].is-visible { transition: opacity 1s ease, transform 1s cubic
   background: white; color: var(--ink); box-shadow: 0 8px 24px rgba(0,0,0,.22);
 }
 .content-card > a { display: block; text-decoration: none; }
-.content-image iframe { width: 100%; height: 100%; border: 0; }
+.content-image iframe { position: relative; z-index: 1; width: 100%; height: 100%; border: 0; background: #101114; }
 .content-image.portrait-content { aspect-ratio: 9 / 16; max-height: 620px; }
 .tiktok-thumbnail {
   position: relative; width: 100%; height: 100%; border: 0; padding: 0;
@@ -382,6 +397,29 @@ footer[data-reveal].is-visible { transition: opacity 1s ease, transform 1s cubic
   position: absolute; z-index: 4; right: 10px; bottom: 10px;
   background: rgba(17,23,34,.92); color: white; text-decoration: none;
   padding: 8px 10px; font: 500 9px 'DM Mono', monospace;
+}
+.media-close {
+  position: absolute;
+  z-index: 8;
+  right: 10px;
+  top: 10px;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(255,255,255,.5);
+  border-radius: 50%;
+  background: rgba(16,17,20,.94);
+  color: #FFFFFF;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0,0,0,.28);
+}
+.media-close:hover,
+.media-close:focus-visible {
+  background: #D12D32;
+  border-color: #FFFFFF;
+  outline: 2px solid #FFFFFF;
+  outline-offset: 2px;
 }
 .music-section { background: var(--standard-background); }
 .music-heading { display: flex; align-items: end; justify-content: space-between; gap: 30px; }
@@ -572,7 +610,7 @@ footer a { color: #34393f; text-decoration: none; }
 .hero-slogan span {
   justify-self: end;
   padding-right: 18px;
-  color: var(--ink);
+  color: #FFFFFF;
 }
 .hero-slogan b {
   grid-column: 3;
@@ -2054,4 +2092,137 @@ footer a { color: var(--silver); }
 .trillion-detail-image {
   width: 82%;
   height: 82%;
+}
+
+/* Selected content and brand-red section finish */
+.content-card {
+  cursor: pointer;
+  outline: none;
+}
+.content-card:focus-visible .content-image {
+  outline: 3px solid #315dab;
+  outline-offset: 4px;
+}
+.content-card .play-mark {
+  left: 50%;
+  right: auto;
+  bottom: auto;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  transition: transform .25s ease, background .25s ease, color .25s ease;
+}
+.content-card:hover .play-mark {
+  transform: translate(-50%, -50%) scale(1.08);
+  background: #D12D32;
+  color: #FFFFFF;
+}
+.content-card:hover .tiktok-thumbnail img,
+.content-card:hover .platform-thumbnail img {
+  transform: scale(1.045);
+  filter: brightness(.82);
+}
+
+.partner-value,
+.partner-value.partner-value {
+  background: #D12D32 !important;
+  color: #FFFFFF;
+  border-top: 0;
+}
+.partner-value .eyebrow,
+.partner-value .partner-heading p,
+.partner-value .partner-grid small {
+  color: #FFFFFF;
+}
+.partner-value .partner-heading h2,
+.partner-value .partner-grid strong,
+.partner-value .partner-grid span {
+  color: #FFFFFF;
+}
+.partner-value .partner-grid article {
+  background: #101114;
+  border: 1px solid #FFFFFF;
+  color: #FFFFFF;
+  box-shadow: 6px 6px 0 rgba(16,17,20,.38);
+}
+.partner-value .partner-grid article:hover {
+  background: #191B20;
+  box-shadow: 7px 7px 0 rgba(16,17,20,.38);
+}
+.partner-value .partner-grid article strong,
+.partner-value .partner-grid article span,
+.partner-value .partner-grid article small {
+  color: #FFFFFF;
+}
+
+.partnership-section,
+.partnership-section.section-wrap {
+  background: #D12D32 !important;
+  color: #FFFFFF;
+}
+.partnership-section .eyebrow,
+.partnership-section .section-intro,
+.partnership-section h2,
+.partnership-section h2 em,
+.partnership-section .offer-grid button,
+.partnership-section .email-link {
+  color: #FFFFFF;
+}
+.partnership-section .offer-grid button {
+  border-top-color: rgba(255,255,255,.44);
+  background: transparent;
+}
+.partnership-section .offer-grid button:hover,
+.partnership-section .offer-grid button:focus-visible {
+  background: rgba(16,17,20,.12);
+  outline: 2px solid #FFFFFF;
+  outline-offset: 2px;
+}
+.partnership-section .email-link {
+  border-bottom-color: rgba(255,255,255,.72);
+}
+
+.analytics-section {
+  background: var(--charcoal) !important;
+}
+.analytics-section .eyebrow,
+.analytics-section .section-heading p,
+.analytics-section .source-status,
+.analytics-section .data-disclaimer,
+.analytics-section .muted,
+.analytics-section .period,
+.analytics-section .data-row span,
+.analytics-section .audience-stats span,
+.analytics-section .age-row,
+.analytics-section .panel h4,
+.analytics-section .panel h3 {
+  color: #D8D9DC;
+}
+.analytics-section .metric-card strong,
+.analytics-section .profile-stats strong,
+.analytics-section .donut strong,
+.analytics-section .audience-stats strong,
+.analytics-section .data-row b,
+.analytics-section .age-row b,
+.analytics-section .metric-card p,
+.analytics-section .metric-head,
+.analytics-section .metric-card small {
+  color: #FFFFFF;
+}
+.analytics-section .metric-note {
+  color: #D8D9DC;
+  border-top-color: rgba(216,217,220,.22);
+}
+.analytics-section .track {
+  background: #30343c;
+  border: 1px solid rgba(216,217,220,.12);
+}
+.analytics-section .track i {
+  background: #FFFFFF;
+}
+.analytics-section .age-row:nth-of-type(2) .track i,
+.analytics-section .age-row:nth-of-type(3) .track i {
+  background: #FFFFFF;
+}
+.analytics-section .donut {
+  background: conic-gradient(#FFFFFF 96.1%, #30343c 0);
 }

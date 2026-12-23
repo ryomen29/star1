@@ -12,8 +12,7 @@ const mobileMenuOpen = ref(false)
 const partnershipType = ref('')
 const formErrors = ref({})
 const formStatus = ref('')
-const activeTikTokPlayer = ref(null)
-const activeVideoPlayer = ref(null)
+const activeMediaPlayer = ref(null)
 const aboutTikTokIframe = ref(null)
 const aboutTikTokLoaded = ref(false)
 const showTikTokInvitation = ref(false)
@@ -177,17 +176,22 @@ function syncRoute() {
   isMerchPage.value = window.location.pathname.replace(/\/$/, '') === '/merch'
 }
 
-function playTikTok(videoId) {
-  activeTikTokPlayer.value = videoId
+function playMedia(item) {
+  activeMediaPlayer.value = item
 }
 
-function playVideo(videoId) {
-  activeVideoPlayer.value = videoId
+function closeMedia() {
+  activeMediaPlayer.value = null
 }
 
 function playAboutTikTok() {
   showTikTokInvitation.value = false
   aboutTikTokLoaded.value = true
+}
+
+function closeAboutTikTok() {
+  aboutTikTokLoaded.value = false
+  showTikTokInvitation.value = false
 }
 
 async function selectPartnership(type) {
@@ -345,7 +349,7 @@ onBeforeUnmount(() => {
             src="https://www.tiktok.com/player/v1/7699645519638940959?embed_from=oembed&music_info=1&description=1&autoplay=0&loop=0"
             title="Official Starpitchee TikTok video 7699645519638940959"
             loading="lazy"
-            allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
+            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
             allowfullscreen
             referrerpolicy="strict-origin-when-cross-origin"
           ></iframe>
@@ -353,6 +357,7 @@ onBeforeUnmount(() => {
             <img :src="aboutVideoCover" alt="Official cover for Starpitchee TikTok video 7699645519638940959" loading="eager" @error="onImageError">
             <span class="about-play-mark" aria-hidden="true">▶</span>
           </button>
+          <button v-if="aboutTikTokLoaded" type="button" class="about-media-close" aria-label="Close featured TikTok player" @click="closeAboutTikTok">×</button>
           <div v-if="showTikTokInvitation" class="tiktok-invitation" role="dialog" aria-label="Follow Starpitchee on TikTok">
             <span class="invitation-eyebrow">ENJOYED THE SHOW?</span>
             <h3>Want to see more of Starpitchee?</h3>
@@ -428,43 +433,58 @@ onBeforeUnmount(() => {
       <span class="eyebrow">04 / SELECTED CONTENT</span><h2>THE STAR EFFECT.</h2>
       <p class="section-intro">Standout moments across TikTok, Facebook and YouTube.</p>
       <div class="content-grid">
-        <article v-for="(item, index) in contentSamples" :key="item.url" class="content-card" :style="{ '--card-delay': `${index * 150}ms` }">
+        <article
+          v-for="(item, index) in contentSamples"
+          :key="item.url"
+          class="content-card"
+          :style="{ '--card-delay': `${index * 150}ms` }"
+          :role="activeMediaPlayer?.videoId === item.videoId ? undefined : 'button'"
+          :tabindex="activeMediaPlayer?.videoId === item.videoId ? undefined : 0"
+          :aria-label="activeMediaPlayer?.videoId === item.videoId ? undefined : `Play ${item.title}`"
+          @click="activeMediaPlayer?.videoId === item.videoId ? undefined : playMedia(item)"
+          @keydown.enter.prevent="activeMediaPlayer?.videoId === item.videoId ? closeMedia() : playMedia(item)"
+          @keydown.space.prevent="activeMediaPlayer?.videoId === item.videoId ? closeMedia() : playMedia(item)"
+        >
           <div class="content-image portrait-content" v-if="item.platform === 'TikTok'">
             <iframe
-              v-if="activeTikTokPlayer === item.videoId"
+              v-if="activeMediaPlayer?.videoId === item.videoId"
+              :key="`tiktok-${item.videoId}`"
               :src="item.player"
               :title="item.title"
-              loading="lazy"
+              loading="eager"
               allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
               allowfullscreen
               referrerpolicy="strict-origin-when-cross-origin"
             ></iframe>
-            <button v-else type="button" class="tiktok-thumbnail" :aria-label="`Play ${item.title} on TikTok`" @click="playTikTok(item.videoId)">
+            <button v-else type="button" class="tiktok-thumbnail" :aria-label="`Play ${item.title} on TikTok`" @click.stop="playMedia(item)">
               <img :src="item.image" :alt="`${item.title} — Starpitchee TikTok video thumbnail`" loading="lazy" @error="onImageError">
               <div class="image-placeholder"><span>▶</span><small>OFFICIAL STAR PITCHEE MEDIA</small></div>
               <span class="play-mark">▶</span>
             </button>
+            <button v-if="activeMediaPlayer?.videoId === item.videoId" type="button" class="media-close" :aria-label="`Close ${item.title} player`" @click.stop="closeMedia">×</button>
             <span class="platform-badge">TikTok</span>
-            <a class="embed-fallback" :href="item.url" target="_blank" rel="noreferrer">Open on TikTok ↗</a>
+            <a v-if="activeMediaPlayer?.videoId !== item.videoId" class="embed-fallback" :href="item.url" target="_blank" rel="noreferrer" @click.stop>Open on TikTok ↗</a>
           </div>
           <div v-else class="content-image platform-content">
             <iframe
-              v-if="activeVideoPlayer === item.videoId"
+              v-if="activeMediaPlayer?.videoId === item.videoId"
+              :key="`${item.platform}-${item.videoId}`"
               :src="item.player"
               :title="item.title"
-              loading="lazy"
-              allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
+              loading="eager"
+              allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
               allowfullscreen
               referrerpolicy="strict-origin-when-cross-origin"
             ></iframe>
-            <button v-else type="button" class="platform-thumbnail" :aria-label="`Play ${item.title} on ${item.platform}`" @click="playVideo(item.videoId)">
+            <button v-else type="button" class="platform-thumbnail" :aria-label="`Play ${item.title} on ${item.platform}`" @click.stop="playMedia(item)">
               <img v-if="item.image" :src="item.image" :alt="`${item.title} — ${item.platform} thumbnail`" loading="lazy" @error="onImageError">
               <div v-else class="image-placeholder fallback-card"><span>▶</span><b>{{ item.title }}</b><small>FACEBOOK · OFFICIAL REEL LINK</small></div>
               <div v-if="item.image" class="image-placeholder"><span>▶</span><small>OFFICIAL STAR PITCHEE MEDIA</small></div>
               <span class="play-mark">▶</span>
             </button>
+            <button v-if="activeMediaPlayer?.videoId === item.videoId" type="button" class="media-close" :aria-label="`Close ${item.title} player`" @click.stop="closeMedia">×</button>
             <span class="platform-badge">{{ item.platform }}</span>
-            <a class="embed-fallback" :href="item.url" target="_blank" rel="noreferrer">Open on {{ item.platform }} ↗</a>
+            <a v-if="activeMediaPlayer?.videoId !== item.videoId" class="embed-fallback" :href="item.url" target="_blank" rel="noreferrer" @click.stop>Open on {{ item.platform }} ↗</a>
           </div>
           <div class="content-meta"><span>{{ item.title }}</span><b v-if="item.views">{{ item.views }} <small>VIEWS</small></b></div>
         </article>
